@@ -1,6 +1,6 @@
 import { Bricolage_Grotesque, Figtree } from "next/font/google"
 
-import { SITE } from "@/lib/site"
+import { ADSENSE_CLIENT, SITE } from "@/lib/site"
 
 import "./globals.css"
 
@@ -42,7 +42,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  other: { "google-adsense-account": "ca-pub-1739428318489260" },
+  other: { "google-adsense-account": ADSENSE_CLIENT },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 }
 
@@ -56,7 +56,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${heading.variable}`}>
       <head>
-        <meta name="google-adsense-account" content="ca-pub-1739428318489260"></meta>
+        {/* Google AdSense (the account meta tag is emitted from `metadata.other` above). */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
       </head>
       <body>{children}</body>
     </html>

@@ -135,3 +135,8 @@
     transition: none;
   }
 }
+
+/* Collapse an ad slot (and its label) when Google has nothing to show. */
+.ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

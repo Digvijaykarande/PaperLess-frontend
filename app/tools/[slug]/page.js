@@ -1,12 +1,13 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { AdUnit } from "@/components/common/ad-unit"
 import { JsonLd, faqSchema } from "@/components/common/json-ld"
 import { ToolCard } from "@/components/common/tool-card"
 import { SiteShell } from "@/components/layout/site-shell"
 import { ToolContent } from "@/components/pages/tools/tool-content"
 import { ToolWorkspace } from "@/components/pages/tools/tool-workspace"
-import { MAX_FILE_MB, SITE, absoluteUrl } from "@/lib/site"
+import { AD_SLOTS, MAX_FILE_MB, SITE, absoluteUrl } from "@/lib/site"
 import { COMMON_FAQS, TOOL_SEO } from "@/lib/seo-content"
 import { pageMeta } from "@/lib/seo"
 import { TOOLS, getRelatedTools, getTool } from "@/lib/tools"
@@ -86,6 +87,8 @@ export default async function ToolPage({ params }) {
             How we handle your files
           </Link>
         </p>
+
+        <AdUnit slot={AD_SLOTS.tool} className="mt-12" />
 
         <ToolContent seo={seo} faqs={faqs} />
 

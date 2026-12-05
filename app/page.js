@@ -1,3 +1,4 @@
+import { AdUnit } from "@/components/common/ad-unit"
 import { JsonLd, faqSchema } from "@/components/common/json-ld"
 import { SiteShell } from "@/components/layout/site-shell"
 import { AllTools } from "@/components/pages/home/all-tools"
@@ -7,7 +8,7 @@ import { HomeFaq } from "@/components/pages/home/home-faq"
 import { HowItWorks } from "@/components/pages/home/how-it-works"
 import { PopularTools } from "@/components/pages/home/popular-tools"
 import { HOME_FAQS } from "@/lib/seo-content"
-import { SITE, absoluteUrl } from "@/lib/site"
+import { AD_SLOTS, SITE, absoluteUrl } from "@/lib/site"
 import { pageMeta } from "@/lib/seo"
 
 export const metadata = pageMeta({ description: SITE.description, path: "/" })
@@ -40,6 +41,9 @@ export default function HomePage() {
       <PopularTools />
       <HowItWorks />
       <AllTools />
+      <div className="px-4 py-8 sm:px-6">
+        <AdUnit slot={AD_SLOTS.home} />
+      </div>
       <HomeFaq />
       <Cta />
     </SiteShell>

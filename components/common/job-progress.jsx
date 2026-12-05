@@ -1,6 +1,8 @@
 import { Check, LoaderCircle } from "lucide-react"
 
+import { AdUnit } from "@/components/common/ad-unit"
 import { Progress } from "@/components/ui/progress"
+import { AD_SLOTS } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const STEPS = [
@@ -44,6 +46,7 @@ export function JobProgress({ stage, progress, title, slow }) {
           )
         })}
       </ol>
+      <AdUnit slot={AD_SLOTS.wait} className="mt-10" />
     </div>
   )
 }

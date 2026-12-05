@@ -13,8 +13,10 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { usePdfJob } from "@/hooks/use-pdf-job"
-import { MAX_FILE_MB } from "@/lib/site"
-import { getTool } from "@/lib/tools"
+import { AdUnit } from "@/components/common/ad-unit"
+import { downloadFile } from "@/lib/download"
+import { AD_SLOTS, MAX_FILE_MB } from "@/lib/site"
+import { getRelatedTools, getTool } from "@/lib/tools"
 
 // The editor needs the browser (canvas, PDF.js), so it is only loaded on the client.
 const PdfEditor = dynamic(() => import("@/components/pages/pdf-editor"), {
@@ -195,6 +197,14 @@ function StandardWorkspace({ slug }) {
 }
 
 function DoneScreen({ tool, downloadUrl, onStartOver, onBack }) {
+  const [downloading, setDownloading] = useState(false)
+
+  async function download() {
+    setDownloading(true)
+    await downloadFile(downloadUrl, `paperless-${tool.slug}`)
+    setDownloading(false)
+  }
+
   return (
     <div className="flex flex-col items-center px-6 py-14 text-center">
       <span className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
@@ -203,9 +213,9 @@ function DoneScreen({ tool, downloadUrl, onStartOver, onBack }) {
       <h2 className="mt-5 text-2xl font-bold">{tool.result.title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">Your file is ready to download.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={downloadUrl} target="_blank" rel="noopener noreferrer" download className={buttonVariants({ size: "lg" })}>
-          <Download /> {tool.result.cta}
-        </a>
+        <Button size="lg" onClick={download} disabled={downloading}>
+          {downloading ? <LoaderCircle className="animate-spin" /> : <Download />} {tool.result.cta}
+        </Button>
         {onBack && (
           <Button size="lg" variant="outline" onClick={onBack}>
             Keep editing
@@ -215,9 +225,22 @@ function DoneScreen({ tool, downloadUrl, onStartOver, onBack }) {
           Start over
         </Button>
       </div>
-      <Link href="/tools" className="mt-6 text-sm font-medium text-primary-strong hover:underline">
-        Try another tool
-      </Link>
+
+      <div className="mt-8 text-sm text-muted-foreground">
+        <p>Need something else?</p>
+        <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
+          {getRelatedTools(tool, 3).map((t) => (
+            <Link key={t.slug} href={`/tools/${t.slug}`} className="font-medium text-primary-strong hover:underline">
+              {t.name}
+            </Link>
+          ))}
+          <Link href="/tools" className="font-medium text-primary-strong hover:underline">
+            All tools
+          </Link>
+        </div>
+      </div>
+
+      <AdUnit slot={AD_SLOTS.done} className="mt-12" />
     </div>
   )
 }

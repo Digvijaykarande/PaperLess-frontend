@@ -25,14 +25,22 @@ export default function nextConfig(phase) {
   const apiOrigin = api ? new URL(api).origin : ""
   const https = (site ?? "").startsWith("https://")
 
+  // Google AdSense needs to load scripts, frames, pixels and beacons from several Google hosts.
+  const ads = {
+    script: "https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://www.googletagservices.com https://partner.googleadservices.com https://adservice.google.com https://*.google.com https://*.adtrafficquality.google",
+    frame: "https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google",
+    connect: "https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.google",
+  }
+
   const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline'",
+    `script-src 'self' 'unsafe-inline' ${ads.script}`,
+    `frame-src ${ads.frame}`,
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://res.cloudinary.com",
+    "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `connect-src 'self' ${apiOrigin} https://api.cloudinary.com`.trim(),
+    `connect-src 'self' ${apiOrigin} https://api.cloudinary.com https://res.cloudinary.com ${ads.connect}`.trim(),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

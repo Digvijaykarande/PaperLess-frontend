@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Uploaded files and results are deleted automatically after about {RETENTION_LABEL}. We don&rsquo;t read your
-          documents, sell them, share them for advertising or use them to train models.
+          documents, sell them, share them with advertisers or use them to train models.
         </p>
         <p>
           Download links are long and hard to guess, but anyone who has the link can open the file until it is deleted,
@@ -43,10 +43,32 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
-      <Section title="Cookies and analytics">
+      <Section title="Advertising and cookies">
         <p>
-          PaperLess does not use cookies for tracking or advertising. If we add privacy-friendly analytics in the future,
-          we will describe it here.
+          PaperLess is free to use and is supported by advertising. We use Google AdSense to show ads. Google and its
+          partners use cookies and similar technologies to serve and measure ads, which may be personalised based on your
+          visits to this and other websites. Your documents are never used for ad targeting.
+        </p>
+        <p>
+          You can manage or turn off personalised advertising at{" "}
+          <a
+            href="https://adssettings.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary-strong hover:underline"
+          >
+            Google Ads Settings
+          </a>
+          , or learn how Google uses data from sites that use its services at{" "}
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary-strong hover:underline"
+          >
+            policies.google.com/technologies/partner-sites
+          </a>
+          . Where required (for example in the EEA and UK), we ask for your consent before personalised ads are shown.
         </p>
       </Section>
 
@@ -55,6 +77,7 @@ export default function PrivacyPage() {
           items={[
             "Cloudinary, for temporary file storage and delivery.",
             "Microsoft Azure, for the servers that process your files.",
+            "Google AdSense, for displaying advertising.",
             "Our website hosting provider, for serving this site.",
           ]}
         />
