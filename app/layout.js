@@ -42,6 +42,7 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  other: { "google-adsense-account": "ca-pub-1739428318489260" },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 }
 
@@ -54,6 +55,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${heading.variable}`}>
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-1739428318489260"></meta>
+      </head>
       <body>{children}</body>
     </html>
   )
